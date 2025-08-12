@@ -1,0 +1,40 @@
+{
+    "name": "lisa-language",
+    "displayName": "Lisa Programming Language",
+    "description": "Language support for Lisa - an English-like programming language",
+    "version": "1.0.0",
+    "publisher": "lisa-lang",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [{
+            "id": "lisa",
+            "aliases": ["Lisa", "lisa"],
+            "extensions": [".lisa"],
+            "configuration": "./language-configuration.json"
+        }],
+        "grammars": [{
+            "language": "lisa",
+            "scopeName": "source.lisa",
+            "path": "./syntaxes/lisa.tmLanguage.json"
+        }],
+        "snippets": [{
+            "language": "lisa",
+            "path": "./snippets/lisa.json"
+        }]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.85.0",
+        "@types/node": "^20.0.0",
+        "typescript": "^5.0.0"
+    }
+}

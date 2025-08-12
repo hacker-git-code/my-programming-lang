@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - LISA Programming Language</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        .feature-section {
+            padding: 5rem 5%;
+        }
+        
+        .feature-section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .feature-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-container:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .feature-image {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .feature-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-content {
+            flex: 1;
+        }
+        
+        .feature-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .feature-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-list i {
+            color: var(--primary-color);
+            margin-right: 1rem;
+            margin-top: 0.3rem;
+        }
+        
+        .code-comparison {
+            display: flex;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .code-block {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .code-block h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .code-example {
+            background-color: var(--dark-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .code-example:before {
+            content: attr(data-language);
+            display: block;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-retro);
+        }
+        
+        .code-example pre {
+            margin: 0;
+            font-family: var(--font-retro);
+            color: #e9ecef;
+            font-size: 1.1rem;
+        }
+        
+        .comparison-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 992px) {
+            .feature-container, 
+            .feature-container:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .feature-list li {
+                justify-content: center;
+                text-align: left;
+            }
+            
+            .comparison-arrow {
+                transform: rotate(90deg);
+                margin: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">LISA</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html" class="active">Features</a>
+                <a href="documentation.html">Docs</a>
+                <a href="examples.html">Examples</a>
+                <a href="community.html">Community</a>
+            </div>
+            <div class="cta-button">
+                <a href="download.html" class="download-btn">Download</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <div class="hero" style="padding-bottom: 2rem;">
+            <div class="hero-content">
+                <h1>LISA <span class="retro-text">Features</span></h1>
+                <p class="tagline">Discover why LISA is the easiest programming language to learn</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="feature-section">
+        <div class="feature-container">
+            <div class="feature-image">
+                <div class="code-example" data-language="// LISA Syntax">
+                    <pre><code>// Simple and intuitive syntax
+function calculateArea(width, height) {
+    return width * height;
+}
+
+let area = calculateArea(5, 10);
+print("The area is: " + area);</code></pre>
+                </div>
+            </div>
+            <div class="feature-content">
+                <h2>Simple, Intuitive Syntax</h2>
+                <p>LISA was designed from the ground up to be easy to read and write, making it perfect for beginners and experienced developers alike.</p>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Clean, readable code that resembles natural language</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Minimal punctuation and simplified rules</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Consistent patterns that are easy to remember</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Forgiving syntax that helps prevent common errors</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="feature-container">
+            <div class="feature-image">
+                <div class="code-example" data-language="// LISA Error Messages">
+                    <pre><code>// Helpful error messages
+function divide(a, b) {
+    if (b == 0) {
+        error("Cannot divide by zero");
+    }
+    return a / b;
+}
+
+// Error output:
+// Line 3: Cannot divide by zero
+// Suggestion: Check the value of 'b' 
+// before calling the divide function</code></pre>
+                </div>
+            </div>
+            <div class="feature-content">
+                <h2>Helpful Error Messages</h2>
+                <p>One of the most frustrating parts of learning to code is dealing with cryptic error messages. LISA provides clear, helpful error messages that guide you to a solution.</p>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Plain language explanations of what went wrong</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Suggestions for how to fix common problems</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Visual indicators that point to the exact issue</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Links to relevant documentation for deeper understanding</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="feature-container">
+            <div class="feature-image">
+                <div class="code-example" data-language="// LISA Interactive Learning">
+                    <pre><code>// Interactive tutorials built-in
+tutorial.start("Basic Variables");
+
+// Step 1: Create a variable
+let name = "Alex";
+
+// Step 2: Use the variable
+print("Hello, " + name + "!");
+
+// Console output:
+// ✓ Step completed! 
+// Try changing the name to your own</code></pre>
+                </div>
+            </div>
+            <div class="feature-content">
+                <h2>Built-in Learning Tools</h2>
+                <p>LISA comes with integrated learning tools that help you master programming concepts at your own pace.</p>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Interactive tutorials that guide you step by step</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Code challenges with instant feedback</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Progress tracking to see how far you've come</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Community challenges and leaderboards</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <h2 style="text-align: center; margin-bottom: 3rem;">See the Difference</h2>
+        <div class="code-comparison">
+            <div class="code-block">
+                <h3>Other Languages</h3>
+                <div class="code-example" data-language="// Traditional Syntax">
+                    <pre><code>public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}</code></pre>
+                </div>
+            </div>
+            <div class="comparison-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <div class="code-block">
+                <h3>LISA</h3>
+                <div class="code-example" data-language="// LISA Syntax">
+                    <pre><code>print("Hello, World!");</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="code-comparison">
+            <div class="code-block">
+                <h3>Other Languages</h3>
+                <div class="code-example" data-language="// Traditional Syntax">
+                    <pre><code>function calculateFactorial(n) {
+    if (n === 0 || n === 1) {
+        return 1;
+    }
+    return n * calculateFactorial(n - 1);
+}</code></pre>
+                </div>
+            </div>
+            <div class="comparison-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <div class="code-block">
+                <h3>LISA</h3>
+                <div class="code-example" data-language="// LISA Syntax">
+                    <pre><code>function factorial(n) {
+    if n is 0 or n is 1 {
+        return 1
+    }
+    return n * factorial(n - 1)
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Ready to Try LISA?</h2>
+                <p>Join thousands of developers who are learning to code the easy way.</p>
+                <a href="download.html" class="primary-btn">Download Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">LISA</div>
+                <p>The easiest programming language to learn.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Product</h4>
+                    <a href="features.html">Features</a>
+                    <a href="download.html">Download</a>
+                    <a href="pricing.html">Pricing</a>
+                </div>
+                <div class="link-group">
+                    <h4>Resources</h4>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="tutorials.html">Tutorials</a>
+                    <a href="examples.html">Examples</a>
+                </div>
+                <div class="link-group">
+                    <h4>Community</h4>
+                    <a href="forum.html">Forum</a>
+                    <a href="discord.html">Discord</a>
+                    <a href="contribute.html">Contribute</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LISA Programming Language. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

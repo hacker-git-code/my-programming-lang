@@ -1,0 +1,7 @@
+import advanced_math
+
+let a be 10
+let b be 3
+print "a plus b: " + to_string(plus a b)
+print "a times b: " + to_string(times a b)
+print "PI: " + to_string(PI)

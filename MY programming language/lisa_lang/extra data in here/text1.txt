@@ -1,0 +1,26 @@
+import re
+
+def lexer(code):
+    # Split code into lines
+    lines = code.strip().split('\n')
+    tokens = []
+    for line in lines:
+        # Ignore empty lines and comments (starting with #)
+        if not line.strip() or line.strip().startswith('#'):
+            continue
+        # Tokenize using regex: words, quoted strings, numbers
+        line_tokens = re.findall(r'"[^"]*"|\d+|[a-zA-Z_]+|[+*/-]', line)
+        tokens.append(line_tokens)
+    return tokens
+
+# Example code in your language
+sample_code = '''
+let name be "Aarav"
+let age be 15
+speak "Hello " + name
+speak "You are " + age + " years old"
+'''
+
+# Test the lexer
+for line in lexer(sample_code):
+    print(line)

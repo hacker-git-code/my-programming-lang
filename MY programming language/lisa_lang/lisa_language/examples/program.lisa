@@ -1,0 +1,35 @@
+# Example Lisa Program
+# This program demonstrates Lisa as an independent language
+
+# Define a function to calculate factorial
+function factorial n:
+    if n equals 0 then
+        return 1
+    else
+        return n times factorial(n minus 1)
+    end
+end
+
+# Define a function to print a welcome message
+function greet name:
+    print "Hello, " + name + "!"
+    print "Welcome to Lisa Programming!"
+end
+
+# Main program
+let name be input "What's your name? "
+greet name
+
+print "Let's calculate some factorials!"
+let number be input "Enter a number: "
+let result be factorial number
+print "Factorial of " + number + " is " + result
+
+# Working with lists
+let numbers be [1, 2, 3, 4, 5]
+print "Sum of numbers: " + sum(numbers)
+
+# File operations
+write "Hello World" to "output.txt"
+let content be read "output.txt"
+print "File content: " + content

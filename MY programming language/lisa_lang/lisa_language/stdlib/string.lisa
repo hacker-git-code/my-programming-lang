@@ -1,0 +1,24 @@
+# Lisa String Library
+function join parts separator
+    let result be ""
+    loop through parts
+        if result is not empty
+            let result be result plus separator
+        end
+        let result be result plus current
+    end
+    return result
+end
+
+function split text separator
+    # Split text into parts
+    return text split by separator
+end
+
+function uppercase text
+    return text to upper
+end
+
+function lowercase text
+    return text to lower
+end

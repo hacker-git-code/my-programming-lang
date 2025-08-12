@@ -1,0 +1,78 @@
+# Advanced Lisa Program Example
+
+# Import modules
+import advanced_math
+from advanced_math import PI and sine and cosine
+
+# Create a structure for a Circle
+structure Circle:
+    radius is number
+    color is string
+end
+
+# Create a structure for a Point
+structure Point:
+    x is number
+    y is number
+end
+
+# Function to create a circle
+function create_circle radius color:
+    let circle be create Circle radius is radius color is color
+    return circle
+end
+
+# Function to calculate circle area
+function calculate_circle_area circle:
+    let radius be get_field circle "radius"
+    let area be times PI (square radius)
+    return area
+end
+
+# Function to calculate distance between points
+function distance point1 point2:
+    let x1 be get_field point1 "x"
+    let y1 be get_field point1 "y"
+    let x2 be get_field point2 "x"
+    let y2 be get_field point2 "y"
+    
+    # Using the new math operators
+    let dx be x2 minus x1
+    let dy be y2 minus y1
+    
+    # Calculate using Pythagorean theorem
+    let dist be square_root((times dx dx) plus (times dy dy))
+    return dist
+end
+
+# Create some points
+let point1 be create Point x is 0 y is 0
+let point2 be create Point x is 3 y is 4
+
+# Calculate distance
+let dist be distance point1 point2
+print "Distance between points: " + to_string dist
+
+# Create a circle
+let my_circle be create_circle 5 "blue"
+let area be calculate_circle_area my_circle
+print "Circle area: " + to_string area
+
+# Try error handling
+try:
+    let invalid_radius be minus 0 5
+    let invalid_circle be create_circle invalid_radius "red"
+catch error then:
+    print "Error creating circle: " + error
+end
+
+# Using advanced math functions
+let angle be 45
+print "Sine of " + to_string angle + " degrees: " + to_string(sine angle)
+print "Cosine of " + to_string angle + " degrees: " + to_string(cosine angle)
+
+# Working with lists and statistics
+let numbers be [2, 4, 6, 8, 10]
+print "Average: " + to_string(average numbers)
+print "Maximum: " + to_string(maximum numbers)
+print "Minimum: " + to_string(minimum numbers)

@@ -1,0 +1,23 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "files.associations": {
+            "*.lisa": "lisa"
+        },
+        "[lisa]": {
+            "editor.tabSize": 4,
+            "editor.insertSpaces": true,
+            "editor.detectIndentation": true,
+            "editor.wordBasedSuggestions": "on"
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "lisa-lang.lisa-language"
+        ]
+    }
+}

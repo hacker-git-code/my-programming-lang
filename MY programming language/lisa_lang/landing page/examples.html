@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examples - LISA Programming Language</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        .examples-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+        
+        .example-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .example-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #5e17eb 100%);
+            color: white;
+        }
+        
+        .example-header h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .difficulty {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .beginner {
+            background-color: #4caf50;
+        }
+        
+        .intermediate {
+            background-color: #ff9800;
+        }
+        
+        .advanced {
+            background-color: #f44336;
+        }
+        
+        .example-body {
+            padding: 1.5rem;
+        }
+        
+        .example-body p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .code-tabs {
+            display: flex;
+            border-bottom: 1px solid #dee2e6;
+            margin-bottom: 1rem;
+        }
+        
+        .code-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .code-tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .code-content {
+            display: none;
+        }
+        
+        .code-content.active {
+            display: block;
+        }
+        
+        .code-block {
+            background-color: var(--dark-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .code-block:before {
+            content: attr(data-language);
+            display: block;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-retro);
+        }
+        
+        .code-block pre {
+            margin: 0;
+            font-family: var(--font-retro);
+            color: #e9ecef;
+            font-size: 1.1rem;
+            overflow-x: auto;
+        }
+        
+        .example-footer {
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .example-footer a {
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .example-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category {
+            padding: 0.5rem 1.5rem;
+            background-color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .category.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .code-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .code-tab {
+                flex: 1;
+                text-align: center;
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">LISA</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="documentation.html">Docs</a>
+                <a href="examples.html" class="active">Examples</a>
+                <a href="community.html">Community</a>
+            </div>
+            <div class="cta-button">
+                <a href="download.html" class="download-btn">Download</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <div class="hero" style="padding-bottom: 2rem;">
+            <div class="hero-content">
+                <h1>LISA <span class="retro-text">Code Examples</span></h1>
+                <p class="tagline">Learn by example with these ready-to-run code samples</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="examples-container">
+        <div class="categories">
+            <div class="category active">All</div>
+            <div class="category">Basics</div>
+            <div class="category">Data Structures</div>
+            <div class="category">Algorithms</div>
+            <div class="category">Web</div>
+            <div class="category">Games</div>
+        </div>
+        
+        <div class="example-card">
+            <div class="example-header">
+                <h3>Hello World</h3>
+                <span class="difficulty beginner">Beginner</span>
+                <span>Basic Output</span>
+            </div>
+            <div class="example-body">
+                <p>The classic "Hello World" program is often the first program people write when learning a new language. It's a simple way to verify that your environment is set up correctly.</p>
+                
+                <div class="code-tabs">
+                    <div class="code-tab active">Code</div>
+                    <div class="code-tab">Output</div>
+                    <div class="code-tab">Explanation</div>
+                </div>
+                
+                <div class="code-content active">
+                    <div class="code-block" data-language="// hello.lisa">
+                        <pre><code>// My first LISA program
+print("Hello, World!");</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <div class="code-block" data-language="// Output">
+                        <pre><code>Hello, World!</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <p>This program uses the <code>print()</code> function to display text on the screen. The text inside the quotes is called a string, which is a sequence of characters. The semicolon at the end is optional in LISA but is a good practice to include.</p>
+                </div>
+            </div>
+            <div class="example-footer">
+                <a href="#"><i class="fas fa-play"></i> Run in Playground</a>
+            </div>
+        </div>
+        
+        <div class="example-card">
+            <div class="example-header">
+                <h3>Variables and Data Types</h3>
+                <span class="difficulty beginner">Beginner</span>
+                <span>Basic Concepts</span>
+            </div>
+            <div class="example-body">
+                <p>This example demonstrates how to declare variables with different data types in LISA.</p>
+                
+                <div class="code-tabs">
+                    <div class="code-tab active">Code</div>
+                    <div class="code-tab">Output</div>
+                    <div class="code-tab">Explanation</div>
+                </div>
+                
+                <div class="code-content active">
+                    <div class="code-block" data-language="// variables.lisa">
+                        <pre><code>// Declaring variables with different data types
+let name = "Alex";          // String
+let age = 25;               // Number (integer)
+let height = 5.9;           // Number (float)
+let isStudent = true;       // Boolean
+let hobbies = ["coding", "reading", "gaming"];  // Array
+let person = {              // Object
+    firstName: "Alex",
+    lastName: "Johnson",
+    email: "alex@example.com"
+};
+
+// Printing variables
+print("Name: " + name);
+print("Age: " + age);
+print("Height: " + height + " feet");
+print("Is Student: " + isStudent);
+print("Hobbies: " + hobbies);
+print("First Name: " + person.firstName);
+print("Email: " + person.email);</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <div class="code-block" data-language="// Output">
+                        <pre><code>Name: Alex
+Age: 25
+Height: 5.9 feet
+Is Student: true
+Hobbies: coding,reading,gaming
+First Name: Alex
+Email: alex@example.com</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <p>In this example:</p>
+                    <ul>
+                        <li>We declare variables using the <code>let</code> keyword.</li>
+                        <li>LISA supports various data types: strings, numbers, booleans, arrays, and objects.</li>
+                        <li>We can access array elements using index notation (e.g., <code>hobbies[0]</code>).</li>
+                        <li>We can access object properties using dot notation (e.g., <code>person.firstName</code>).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="example-footer">
+                <a href="#"><i class="fas fa-play"></i> Run in Playground</a>
+            </div>
+        </div>
+        
+        <div class="example-card">
+            <div class="example-header">
+                <h3>Control Flow: If-Else Statements</h3>
+                <span class="difficulty beginner">Beginner</span>
+                <span>Control Structures</span>
+            </div>
+            <div class="example-body">
+                <p>This example demonstrates how to use if-else statements to control the flow of your program.</p>
+                
+                <div class="code-tabs">
+                    <div class="code-tab active">Code</div>
+                    <div class="code-tab">Output</div>
+                    <div class="code-tab">Explanation</div>
+                </div>
+                
+                <div class="code-content active">
+                    <div class="code-block" data-language="// if-else.lisa">
+                        <pre><code>// Get user age (in a real program, this might come from input)
+let age = 17;
+
+// Check if the user is old enough to vote
+if (age >= 18) {
+    print("You are eligible to vote!");
+} else {
+    print("You are not eligible to vote yet.");
+    print("You need to wait " + (18 - age) + " more years.");
+}
+
+// Multiple conditions
+let score = 85;
+
+if (score >= 90) {
+    print("Grade: A");
+} else if (score >= 80) {
+    print("Grade: B");
+} else if (score >= 70) {
+    print("Grade: C");
+} else if (score >= 60) {
+    print("Grade: D");
+} else {
+    print("Grade: F");
+}
+
+// Simplified if-else for boolean conditions
+let isRaining = true;
+print(isRaining ? "Bring an umbrella!" : "No umbrella needed.");</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <div class="code-block" data-language="// Output">
+                        <pre><code>You are not eligible to vote yet.
+You need to wait 1 more years.
+Grade: B
+Bring an umbrella!</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <p>In this example:</p>
+                    <ul>
+                        <li>We use <code>if</code> statements to execute code conditionally.</li>
+                        <li>The condition inside the parentheses evaluates to a boolean (true or false).</li>
+                        <li>We can chain multiple conditions using <code>else if</code>.</li>
+                        <li>The ternary operator <code>condition ? valueIfTrue : valueIfFalse</code> provides a shorthand for simple if-else statements.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="example-footer">
+                <a href="#"><i class="fas fa-play"></i> Run in Playground</a>
+            </div>
+        </div>
+        
+        <div class="example-card">
+            <div class="example-header">
+                <h3>Loops: For and While</h3>
+                <span class="difficulty beginner">Beginner</span>
+                <span>Control Structures</span>
+            </div>
+            <div class="example-body">
+                <p>This example demonstrates how to use loops to repeat code execution.</p>
+                
+                <div class="code-tabs">
+                    <div class="code-tab active">Code</div>
+                    <div class="code-tab">Output</div>
+                    <div class="code-tab">Explanation</div>
+                </div>
+                
+                <div class="code-content active">
+                    <div class="code-block" data-language="// loops.lisa">
+                        <pre><code>// For loop
+print("Counting from 1 to 5:");
+for (let i = 1; i <= 5; i++) {
+    print(i);
+}
+
+// For loop with an array
+let fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+print("\nFruit list:");
+for (let i = 0; i < fruits.length; i++) {
+    print((i + 1) + ". " + fruits[i]);
+}
+
+// For-of loop (simpler way to iterate over arrays)
+print("\nFruits using for-of loop:");
+for (let fruit of fruits) {
+    print("- " + fruit);
+}
+
+// While loop
+print("\nCountdown:");
+let countdown = 5;
+while (countdown > 0) {
+    print(countdown);
+    countdown--;
+}
+print("Blast off!");</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <div class="code-block" data-language="// Output">
+                        <pre><code>Counting from 1 to 5:
+1
+2
+3
+4
+5
+
+Fruit list:
+1. Apple
+2. Banana
+3. Cherry
+4. Date
+5. Elderberry
+
+Fruits using for-of loop:
+- Apple
+- Banana
+- Cherry
+- Date
+- Elderberry
+
+Countdown:
+5
+4
+3
+2
+1
+Blast off!</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <p>In this example:</p>
+                    <ul>
+                        <li>The <code>for</code> loop has three parts: initialization, condition, and increment.</li>
+                        <li>We can use loops to iterate over arrays by their indices.</li>
+                        <li>The <code>for-of</code> loop provides a simpler way to iterate over array elements.</li>
+                        <li>The <code>while</code> loop continues executing as long as its condition is true.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="example-footer">
+                <a href="#"><i class="fas fa-play"></i> Run in Playground</a>
+            </div>
+        </div>
+        
+        <div class="example-card">
+            <div class="example-header">
+                <h3>Functions</h3>
+                <span class="difficulty intermediate">Intermediate</span>
+                <span>Core Concepts</span>
+            </div>
+            <div class="example-body">
+                <p>This example demonstrates how to define and use functions in LISA.</p>
+                
+                <div class="code-tabs">
+                    <div class="code-tab active">Code</div>
+                    <div class="code-tab">Output</div>
+                    <div class="code-tab">Explanation</div>
+                </div>
+                
+                <div class="code-content active">
+                    <div class="code-block" data-language="// functions.lisa">
+                        <pre><code>// Basic function
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+// Function with default parameters
+function calculateArea(width, height = 10) {
+    return width * height;
+}
+
+// Function with multiple return values (using an object)
+function getMinMax(numbers) {
+    let min = numbers[0];
+    let max = numbers[0];
+    
+    for (let num of numbers) {
+        if (num < min) min = num;
+        if (num > max) max = num;
+    }
+    
+    return { min: min, max: max };
+}
+
+// Arrow function (shorter syntax)
+const square = (x) => x * x;
+
+// Using the functions
+print(greet("Alex"));
+print(greet("Sarah"));
+
+print("\nArea (width=5, default height):");
+print(calculateArea(5));
+
+print("\nArea (width=5, height=20):");
+print(calculateArea(5, 20));
+
+let numbers = [5, 3, 9, 1, 7];
+let result = getMinMax(numbers);
+print("\nNumbers: " + numbers);
+print("Minimum: " + result.min);
+print("Maximum: " + result.max);
+
+print("\nSquare of 8: " + square(8));</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <div class="code-block" data-language="// Output">
+                        <pre><code>Hello, Alex!
+Hello, Sarah!
+
+Area (width=5, default height):
+50
+
+Area (width=5, height=20):
+100
+
+Numbers: 5,3,9,1,7
+Minimum: 1
+Maximum: 9
+
+Square of 8: 64</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-content">
+                    <p>In this example:</p>
+                    <ul>
+                        <li>We define functions using the <code>function</code> keyword.</li>
+                        <li>Functions can take parameters and return values.</li>
+                        <li>We can specify default values for parameters.</li>
+                        <li>Functions can return objects to provide multiple return values.</li>
+                        <li>Arrow functions provide a shorter syntax for simple functions.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="example-footer">
+                <a href="#"><i class="fas fa-play"></i> Run in Playground</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Ready to Try These Examples?</h2>
+                <p>Download LISA and start coding today.</p>
+                <a href="download.html" class="primary-btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">LISA</div>
+                <p>The easiest programming language to learn.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Product</h4>
+                    <a href="features.html">Features</a>
+                    <a href="download.html">Download</a>
+                    <a href="pricing.html">Pricing</a>
+                </div>
+                <div class="link-group">
+                    <h4>Resources</h4>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="tutorials.html">Tutorials</a>
+                    <a href="examples.html">Examples</a>
+                </div>
+                <div class="link-group">
+                    <h4>Community</h4>
+                    <a href="forum.html">Forum</a>
+                    <a href="discord.html">Discord</a>
+                    <a href="contribute.html">Contribute</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LISA Programming Language. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Code tabs functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const codeTabs = document.querySelectorAll('.code-tab');
+            
+            codeTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Get the parent tabs container
+                    const tabsContainer = this.parentElement;
+                    
+                    // Get the index of the clicked tab
+                    const tabIndex = Array.from(tabsContainer.children).indexOf(this);
+                    
+                    // Get the content containers
+                    const contentContainers = tabsContainer.parentElement.querySelectorAll('.code-content');
+                    
+                    // Remove active class from all tabs and content
+                    tabsContainer.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+                    contentContainers.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    contentContainers[tabIndex].classList.add('active');
+                });
+            });
+            
+            // Category filtering
+            const categories = document.querySelectorAll('.category');
+            
+            categories.forEach(category => {
+                category.addEventListener('click', function() {
+                    // Remove active class from all categories
+                    categories.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked category
+                    this.classList.add('active');
+                    
+                    // Here you would implement actual filtering logic
+                    // For now, we're just toggling the active class
+                });
+            });
+        });
+    </script>
+</body>
+</html>

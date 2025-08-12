@@ -1,0 +1,22 @@
+# My first Lisa program
+let message be "Hello from Lisa!"
+print message
+
+# Create a simple calculator
+function add_numbers x y:
+    let result be add x y
+    print "The sum is: " + to_string result
+    return result
+end
+
+# Test the calculator
+add_numbers 5 3
+
+# Try using a structure
+structure Point:
+    x is number
+    y is number
+end
+
+let my_point be create Point x is 10 y is 20
+print "Point coordinates: " + to_string(get_field my_point "x") + ", " + to_string(get_field my_point "y")

@@ -1,0 +1,78 @@
+import re
+
+variables = {}
+html_lines = []
+
+def lexer(code):
+    lines = code.strip().split('\n')
+    tokens = []
+    for line in lines:
+        if not line.strip() or line.strip().startswith('#'):
+            continue
+        line_tokens = re.findall(r'"[^"]*"|\d+|[a-zA-Z_]+|[+*/-]', line)
+        tokens.append(line_tokens)
+    return tokens
+
+def evaluate(expr):
+    if '+' in expr:
+        parts = [p.strip() for p in ' '.join(expr).split('+')]
+        result = ''
+        for part in parts:
+            if part.startswith('"') and part.endswith('"'):
+                result += part[1:-1]
+            elif part in variables:
+                result += str(variables[part])
+            elif part.isdigit():
+                result += part
+        return result
+    else:
+        part = expr[0]
+        if part.startswith('"') and part.endswith('"'):
+            return part[1:-1]
+        elif part in variables:
+            return str(variables[part])
+        elif part.isdigit():
+            return part
+        return ''
+
+def run(tokens):
+    in_website = False
+    for line in tokens:
+        if not line:
+            continue
+        if line[0] == 'let':
+            var_name = line[1]
+            value = evaluate(line[3:])
+            variables[var_name] = value
+        elif line[0] == 'speak':
+            print(evaluate(line[1:]))
+        elif line[0] == 'start' and line[1] == 'website':
+            in_website = True
+            html_lines.append("<!DOCTYPE html>")
+            html_lines.append("<html><body>")
+        elif in_website and line[0] == 'add':
+            if line[1] == 'heading':
+                html_lines.append(f"<h1>{evaluate(line[2:])}</h1>")
+            elif line[1] == 'paragraph':
+                html_lines.append(f"<p>{evaluate(line[2:])}</p>")
+            elif line[1] == 'button':
+                html_lines.append(f"<button>{evaluate(line[2:])}</button>")
+        elif line[0] == 'end' and in_website:
+            html_lines.append("</body></html>")
+            in_website = False
+            # Write to HTML file
+            with open("lisa_website.html", "w") as f:
+                f.write('\n'.join(html_lines))
+            print("Website generated: lisa_website.html")
+
+# Example Lisa code for website
+sample_code = '''
+start website
+    add heading "Welcome to Lisa"
+    add paragraph "Lisa makes websites easy!"
+    add button "Click Me"
+end
+'''
+
+tokens = lexer(sample_code)
+run(tokens)

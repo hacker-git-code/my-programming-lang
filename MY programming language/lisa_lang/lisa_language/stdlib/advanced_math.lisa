@@ -1,0 +1,90 @@
+# Lisa Advanced Math Module
+
+# Basic arithmetic with more intuitive syntax
+function plus x y:
+    return add x y
+end
+
+function minus x y:
+    return subtract x y
+end
+
+function times x y:
+    return multiply x y
+end
+
+function divided by x y:
+    return divide x y
+end
+
+# Advanced math operations
+function power x n:
+    return x to power n
+end
+
+function square x:
+    return power x 2
+end
+
+function cube x:
+    return power x 3
+end
+
+function square_root x:
+    return power x 0.5
+end
+
+function absolute x:
+    if x less than 0 then
+        return multiply x -1
+    end
+    return x
+end
+
+# Trigonometry
+function sine x:
+    native "math.sin" x
+end
+
+function cosine x:
+    native "math.cos" x
+end
+
+function tangent x:
+    native "math.tan" x
+end
+
+# Constants
+let PI be 3.14159265359
+let E be 2.71828182846
+
+# Statistical functions
+function average numbers:
+    let sum be 0
+    let count be 0
+    loop through numbers:
+        let sum be sum plus current
+        let count be count plus 1
+    end
+    return divide sum count
+end
+
+function maximum numbers:
+    let max be get_field numbers 0
+    loop through numbers:
+        if current more than max then
+            let max be current
+        end
+    end
+    return max
+end
+
+function minimum numbers:
+    let min be get_field numbers 0
+    loop through numbers:
+        if current less than min then
+            let min be current
+        end
+    end
+    return min
+end

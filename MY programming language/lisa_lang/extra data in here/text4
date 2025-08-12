@@ -1,0 +1,58 @@
+import re
+
+def lexer(code):
+    # Split code into lines and tokenize each line
+    lines = code.strip().split('\n')
+    tokens = []
+    for line in lines:
+        if not line.strip() or line.strip().startswith('#'):
+            continue
+        # Find quoted strings, numbers, or words
+        line_tokens = re.findall(r'"[^"]*"|\d+|[a-zA-Z_]+', line)
+        tokens.append(line_tokens)
+    return tokens
+
+def run_lisa(tokens):
+    in_website = False
+    html_lines = []
+    for line in tokens:
+        if not line:
+            continue
+        if line[0] == 'start' and line[1] == 'website':
+            in_website = True
+            html_lines.append('<!DOCTYPE html>')
+            html_lines.append('<html><body>')
+        elif in_website and line[0] == 'add':
+            if line[1] == 'heading':
+                html_lines.append(f"<h1>{line[2][1:-1]}</h1>")
+            elif line[1] == 'paragraph':
+                html_lines.append(f"<p>{line[2][1:-1]}</p>")
+            elif line[1] == 'button':
+                html_lines.append(f"<button>{line[2][1:-1]}</button>")
+        elif line[0] == 'end' and in_website:
+            html_lines.append('</body></html>')
+            in_website = False
+            # Write HTML to a file
+            with open('lisa_website.html', 'w') as f:
+                f.write('\n'.join(html_lines))
+            print("Website generated: lisa_website.html")
+
+# Read the Lisa code from file
+with open('mywebsite.lisa', 'r') as file:
+    lisa_code = file.read()
+
+tokens = lexer(lisa_code)
+run_lisa(tokens)
+
+
+filename = input("Enter your Lisa file (e.g., mywebsite.lisa): ")
+with open(filename, 'r') as file:
+    lisa_code = file.read()
+tokens = lexer(lisa_code)
+run_lisa(tokens)   
+# Example usage
+# Assuming the Lisa code is in a file named 'mywebsite.lisa'
+# with open('mywebsite.lisa', 'r') as file:
+#     lisa_code = file.read()
+# tokens = lexer(lisa_code)
+# run_lisa(tokens)

@@ -1,0 +1,87 @@
+# Lisa Standard Library
+
+# Math operations
+function add x y:
+    return x plus y
+end
+
+function subtract x y:
+    return x minus y
+end
+
+function multiply x y:
+    return x times y
+end
+
+function divide x y:
+    return x divided by y
+end
+
+function power x y:
+    return x to power y
+end
+
+# Object operations
+function get_field obj field:
+    native "get_field" obj field
+end
+
+function set_field obj field value:
+    native "set_field" obj field value
+end
+
+function fields obj:
+    native "get_fields" obj
+end
+
+function structure_name obj:
+    native "get_structure_name" obj
+end
+
+function is_structure obj name:
+    native "is_structure" obj name
+end
+
+# List operations
+function sum list:
+    let result be 0
+    loop through list:
+        let result be result plus current
+    end
+    return result
+end
+
+function map list func:
+    let result be []
+    loop through list:
+        append func(current) to result
+    end
+    return result
+end
+
+# File operations
+function read filename:
+    native "readfile" filename
+end
+
+function write content to filename:
+    native "writefile" filename content
+end
+
+# String operations
+function join str1 str2:
+    return str1 + str2
+end
+
+function split text delimiter:
+    return text split by delimiter
+end
+
+# Type conversions
+function to_number text:
+    return number from text
+end
+
+function to_string value:
+    return string from value
+end

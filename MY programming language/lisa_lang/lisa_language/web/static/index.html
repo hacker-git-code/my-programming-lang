@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lisa Online IDE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #editor {
+            width: 100%;
+            height: 300px;
+            font-family: monospace;
+            margin-bottom: 10px;
+        }
+        #output {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lisa Online IDE</h1>
+    <label for="editor">Lisa code editor</label><br>
+    <textarea id="editor" title="Lisa code editor" placeholder="Type your Lisa code here..."># Example Lisa Program
+
+let message be "Hello, World!"
+print message
+
+# Try more complex code:
+function greet name:
+    print "Hello, " + name + "!"
+end
+
+greet "User"</textarea>
+    <br>
+    <button class="button" onclick="runCode()">Run Code</button>
+    <h2>Output:</h2>
+    <div id="output"></div>
+
+    <script>
+        function runCode() {
+            const code = document.getElementById('editor').value;
+            const output = document.getElementById('output');
+            
+            fetch('/run', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ code: code })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    output.innerText = 'Error: ' + data.error;
+                } else {
+                    output.innerText = data.result;
+                }
+            })
+            .catch(error => {
+                output.innerText = 'Error: ' + error;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+    "Function Definition": {
+        "prefix": "function",
+        "body": [
+            "function ${1:name} ${2:params}:",
+            "    ${3:# function body}",
+            "end"
+        ],
+        "description": "Create a new function"
+    },
+    "If Statement": {
+        "prefix": "if",
+        "body": [
+            "if ${1:condition} then",
+            "    ${2:# code block}",
+            "end"
+        ],
+        "description": "Create an if statement"
+    },
+    "If-Else Statement": {
+        "prefix": "ifelse",
+        "body": [
+            "if ${1:condition} then",
+            "    ${2:# then block}",
+            "else",
+            "    ${3:# else block}",
+            "end"
+        ],
+        "description": "Create an if-then-else statement"
+    },
+    "Loop": {
+        "prefix": "loop",
+        "body": [
+            "loop through ${1:items}:",
+            "    ${2:# loop body using 'current'}",
+            "end"
+        ],
+        "description": "Create a loop through items"
+    },
+    "Variable Declaration": {
+        "prefix": "let",
+        "body": [
+            "let ${1:name} be ${2:value}"
+        ],
+        "description": "Declare a variable"
+    },
+    "Import Statement": {
+        "prefix": "import",
+        "body": [
+            "import ${1|advanced_math,string,core,math|}"
+        ],
+        "description": "Import a module"
+    },
+    "Web Page": {
+        "prefix": "webpage",
+        "body": [
+            "start webpage",
+            "    add heading \"${1:Title}\"",
+            "    add paragraph \"${2:Content}\"",
+            "end"
+        ],
+        "description": "Create a basic web page"
+    },
+    "Structure Definition": {
+        "prefix": "structure",
+        "body": [
+            "structure ${1:name}:",
+            "    ${2:field} is ${3|number,string,boolean,list|}",
+            "    ${4:field2} is ${5|number,string,boolean,list|}",
+            "end"
+        ],
+        "description": "Create a new structure"
+    },
+    "Try-Catch Block": {
+        "prefix": "try",
+        "body": [
+            "try:",
+            "    ${1:# code that might raise an error}",
+            "catch ${2:error} then:",
+            "    ${3:# error handling code}",
+            "end"
+        ],
+        "description": "Create a try-catch block"
+    },
+    "From Import": {
+        "prefix": "from",
+        "body": [
+            "from ${1:module} import ${2:item1} and ${3:item2}"
+        ],
+        "description": "Import specific items from a module"
+    },
+    "Create Instance": {
+        "prefix": "create",
+        "body": [
+            "let ${1:variable} be create ${2:Structure} ${3:field} is ${4:value}"
+        ],
+        "description": "Create an instance of a structure"
+    },
+    "List Operations": {
+        "prefix": "list",
+        "body": [
+            "let ${1:list_name} be create list",
+            "append ${1:list_name} ${2:item}"
+        ],
+        "description": "Create and manipulate a list"
+    }
+}

@@ -1,0 +1,60 @@
+import re
+
+variables = {}
+
+def lexer(code):
+    lines = code.strip().split('\n')
+    tokens = []
+    for line in lines:
+        if not line.strip() or line.strip().startswith('#'):
+            continue
+        line_tokens = re.findall(r'"[^"]*"|\d+|[a-zA-Z_]+|[+*/-]', line)
+        tokens.append(line_tokens)
+    return tokens
+
+def evaluate(expr):
+    # Simple evaluator for expressions like "Hello " + name
+    if '+' in expr:
+        parts = [p.strip() for p in ' '.join(expr).split('+')]
+        result = ''
+        for part in parts:
+            if part.startswith('"') and part.endswith('"'):
+                result += part[1:-1]
+            elif part in variables:
+                result += str(variables[part])
+            elif part.isdigit():
+                result += part
+        return result
+    else:
+        part = expr[0]
+        if part.startswith('"') and part.endswith('"'):
+            return part[1:-1]
+        elif part in variables:
+            return str(variables[part])
+        elif part.isdigit():
+            return part
+        return ''
+
+def run(tokens):
+    for line in tokens:
+        if not line:
+            continue
+        if line[0] == 'let':
+            # let name be "Aarav"
+            var_name = line[1]
+            value = evaluate(line[3:])
+            variables[var_name] = value
+        elif line[0] == 'speak':
+            # speak "Hello " + name
+            print(evaluate(line[1:]))
+
+# Example code in your language
+sample_code = '''
+let name be "Aarav"
+let age be 15
+speak "Hello " + name
+speak "You are " + age + " years old"
+'''
+
+tokens = lexer(sample_code)
+run(tokens)

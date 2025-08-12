@@ -1,0 +1,81 @@
+# Example Lisa Program showing key language features
+
+# Variables and basic types
+let name be "Lisa"
+let age be 25
+let is_awesome be true
+let pi be 3.14159
+
+# Lists
+let numbers be create list
+append numbers 1
+append numbers 2
+append numbers 3
+
+# Functions
+function calculate_area length width:
+    return multiply length width
+end
+
+# Using functions
+let area be calculate_area 10 5
+print "The area is: " + to string area
+
+# Print other variables
+print "Name: " + name
+print "Age: " + to string age
+print "Is awesome? " + to string is_awesome
+print "Value of pi: " + to string pi
+
+# List operations
+print "Numbers in list:"
+loop through numbers:
+    print "- " + to string current
+end
+print "Area is: " + to_string area
+
+# Conditional statements
+if age is more than 18:
+    print name + " is an adult"
+    if is_awesome equals true:
+        print "And is awesome!"
+    end
+else:
+    print name + " is young"
+end
+
+# Loops
+repeat 3 times:
+    print "Lisa is cool!"
+end
+
+# Working with files
+write file "test.txt" "Hello from Lisa!"
+let content be read file "test.txt"
+print "File contains: " + content
+
+# String operations
+let greeting be "hello, world"
+print uppercase greeting
+print lowercase greeting
+
+# Math operations
+let x be 10
+let y be 5
+print "Sum: " + to_string add x y
+print "Product: " + to_string multiply x y
+
+# Lists and iteration
+let fruits be ["apple", "banana", "orange"]
+loop through fruits:
+    print "I like " + current
+end
+
+# Functions with multiple parameters
+function greet name age:
+    print "Hello, " + name + "!"
+    print "You are " + to_string age + " years old"
+end
+
+# Call the function
+greet "Alice" 20

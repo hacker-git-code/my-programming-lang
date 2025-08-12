@@ -1,0 +1,42 @@
+# Example of using structures in Lisa
+
+# Define a Person structure
+structure Person:
+    name is string
+    age is number
+    is_student is boolean
+end
+
+# Create instances of Person
+let john be create Person name is "John Doe" age is 25 is_student is false
+let jane be create Person name is "Jane Smith" age is 20 is_student is true
+
+# Function to print person info
+function print_person person:
+    print get_field person "name" + " is " + to_string(get_field person "age") + " years old"
+    if get_field person "is_student" then
+        print "They are a student"
+    end
+end
+
+# Use try/catch for error handling
+try:
+    print_person john
+    print_person jane
+    
+    # Try to access invalid field
+    print get_field john "invalid"
+catch error then:
+    print "Error: " + error
+end
+
+# Create a list of people
+let people be create list
+append people john
+append people jane
+
+# Loop through people
+print "\nAll people:"
+loop through people:
+    print_person current
+end

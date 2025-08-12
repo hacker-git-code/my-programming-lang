@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download LISA - The Easiest Programming Language</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        .download-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+        
+        .download-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .download-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .download-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .download-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #5e17eb 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .download-header i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .download-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .download-body {
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .version {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: #f8f9fa;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+        
+        .download-btn:hover {
+            background-color: #9333ea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(123, 44, 191, 0.3);
+        }
+        
+        .download-info {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .system-requirements {
+            margin-top: 4rem;
+        }
+        
+        .system-requirements h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .requirements-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+        
+        .requirements-table th,
+        .requirements-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .requirements-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .installation-steps {
+            margin-top: 4rem;
+        }
+        
+        .installation-steps h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .step-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .step-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .step-card p {
+            color: #6c757d;
+        }
+        
+        .release-notes {
+            margin-top: 4rem;
+        }
+        
+        .release-notes h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .release-item {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .release-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .release-version {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .release-date {
+            color: #6c757d;
+        }
+        
+        .release-features {
+            margin-bottom: 1.5rem;
+        }
+        
+        .release-features h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-list i {
+            color: var(--primary-color);
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        @media (max-width: 768px) {
+            .download-options {
+                flex-direction: column;
+            }
+            
+            .download-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">LISA</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="documentation.html">Docs</a>
+                <a href="examples.html">Examples</a>
+                <a href="community.html">Community</a>
+            </div>
+            <div class="cta-button">
+                <a href="download.html" class="download-btn active">Download</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <div class="hero" style="padding-bottom: 2rem;">
+            <div class="hero-content">
+                <h1>Download <span class="retro-text">LISA</span></h1>
+                <p class="tagline">Get started with the easiest programming language today</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="download-container">
+        <div class="download-options">
+            <div class="download-card">
+                <div class="download-header">
+                    <i class="fab fa-windows"></i>
+                    <h3>Windows</h3>
+                    <p>For Windows 10 and 11</p>
+                </div>
+                <div class="download-body">
+                    <span class="version">v1.0.2</span>
+                    <a href="#" class="download-btn">Download for Windows</a>
+                    <p class="download-info">64-bit installer (85 MB)</p>
+                </div>
+            </div>
+            
+            <div class="download-card">
+                <div class="download-header">
+                    <i class="fab fa-apple"></i>
+                    <h3>macOS</h3>
+                    <p>For macOS 11 and later</p>
+                </div>
+                <div class="download-body">
+                    <span class="version">v1.0.2</span>
+                    <a href="#" class="download-btn">Download for macOS</a>
+                    <p class="download-info">Universal Binary (92 MB)</p>
+                </div>
+            </div>
+            
+            <div class="download-card">
+                <div class="download-header">
+                    <i class="fab fa-linux"></i>
+                    <h3>Linux</h3>
+                    <p>For major distributions</p>
+                </div>
+                <div class="download-body">
+                    <span class="version">v1.0.2</span>
+                    <a href="#" class="download-btn">Download for Linux</a>
+                    <p class="download-info">64-bit package (78 MB)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="system-requirements">
+            <h2>System Requirements</h2>
+            <table class="requirements-table">
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Requirements</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Windows</td>
+                        <td>
+                            <ul>
+                                <li>Windows 10 or Windows 11</li>
+                                <li>4 GB RAM minimum, 8 GB recommended</li>
+                                <li>1 GB available disk space</li>
+                                <li>1.6 GHz processor or faster</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>macOS</td>
+                        <td>
+                            <ul>
+                                <li>macOS 11 (Big Sur) or later</li>
+                                <li>4 GB RAM minimum, 8 GB recommended</li>
+                                <li>1 GB available disk space</li>
+                                <li>Intel or Apple Silicon processor</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Linux</td>
+                        <td>
+                            <ul>
+                                <li>Ubuntu 20.04+, Debian 11+, Fedora 34+, or other major distributions</li>
+                                <li>4 GB RAM minimum, 8 GB recommended</li>
+                                <li>1 GB available disk space</li>
+                                <li>1.6 GHz processor or faster</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="installation-steps">
+            <h2>Installation Guide</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Download</h3>
+                    <p>Choose the appropriate version for your operating system and download the installer package.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Install</h3>
+                    <p>Run the installer and follow the on-screen instructions to complete the installation process.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Verify</h3>
+                    <p>Open a terminal or command prompt and type <code>lisa --version</code> to verify the installation.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Start Coding</h3>
+                    <p>Create your first LISA program and run it using the LISA interpreter or IDE.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="release-notes">
+            <h2>Release Notes</h2>
+            <div class="release-item">
+                <div class="release-header">
+                    <div class="release-version">Version 1.0.2</div>
+                    <div class="release-date">May 10, 2025</div>
+                </div>
+                <div class="release-features">
+                    <h4>New Features</h4>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Added support for asynchronous programming with async/await syntax</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Introduced new data visualization library for scientific computing</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Enhanced interactive tutorial system with progress tracking</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="release-features">
+                    <h4>Improvements</h4>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-arrow-circle-up"></i>
+                            <span>Improved error messages with more helpful suggestions</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-arrow-circle-up"></i>
+                            <span>Optimized compiler performance for faster execution</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-arrow-circle-up"></i>
+                            <span>Updated documentation with more examples and tutorials</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="release-features">
+                    <h4>Bug Fixes</h4>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-bug"></i>
+                            <span>Fixed memory leak in the garbage collector</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-bug"></i>
+                            <span>Resolved issue with Unicode character handling in strings</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-bug"></i>
+                            <span>Fixed crash when importing certain modules on Linux</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="release-item">
+                <div class="release-header">
+                    <div class="release-version">Version 1.0.1</div>
+                    <div class="release-date">April 15, 2025</div>
+                </div>
+                <div class="release-features">
+                    <h4>New Features</h4>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Added web development toolkit with HTML/CSS integration</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Introduced built-in package manager for easy library installation</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="release-features">
+                    <h4>Improvements</h4>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-arrow-circle-up"></i>
+                            <span>Enhanced IDE with code completion and syntax highlighting</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-arrow-circle-up"></i>
+                            <span>Improved installation process on all platforms</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="release-features">
+                    <h4>Bug Fixes</h4>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-bug"></i>
+                            <span>Fixed critical bug in array handling functions</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-bug"></i>
+                            <span>Resolved compatibility issues with older operating systems</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Get notified about new releases and updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="primary-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">LISA</div>
+                <p>The easiest programming language to learn.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Product</h4>
+                    <a href="features.html">Features</a>
+                    <a href="download.html">Download</a>
+                    <a href="pricing.html">Pricing</a>
+                </div>
+                <div class="link-group">
+                    <h4>Resources</h4>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="tutorials.html">Tutorials</a>
+                    <a href="examples.html">Examples</a>
+                </div>
+                <div class="link-group">
+                    <h4>Community</h4>
+                    <a href="forum.html">Forum</a>
+                    <a href="discord.html">Discord</a>
+                    <a href="contribute.html">Contribute</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LISA Programming Language. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

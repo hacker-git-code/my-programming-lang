@@ -1,0 +1,23 @@
+start website
+    # Add some styling
+    add style "body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }"
+    
+    # Add a heading and image
+    add heading "Welcome to Lisa!"
+    add image "logo.png" "Lisa Logo"
+    
+    # Add a form
+    start form "/submit"
+        add input "text" "Enter your name"
+        add button "Submit"
+    end form
+    
+    # Use variables and loops
+    let count be 3
+    repeat count times
+        add paragraph "Lisa is awesome!"
+    end
+    
+    # Add a link
+    add link "Learn More" "https://lisa-lang.org"
+end
